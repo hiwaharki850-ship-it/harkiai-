@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131f">
+<title>harki ai</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1020;--panel:#171d31;--muted:#9ca8c2;--line:#29324b;--accent:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#29204e 0,transparent 38%),var(--bg);color:#f5f7ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font:bold 27px Arial,sans-serif;letter-spacing:-1px;direction:ltr}.brand span{color:#a78bfa}.pill{border:1px solid #3d4560;border-radius:30px;padding:8px 12px;color:#cbd5e1;font-size:12px}
+h1{font-size:27px;margin:12px 0 8px}.sub{color:var(--muted);line-height:1.8;margin:0 0 24px}
+.panel{background:linear-gradient(145deg,#1a2036,#13182a);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 16px 45px #0003}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#111729;color:#cbd5e1;padding:13px;border-radius:13px;font:inherit;cursor:pointer}.tab.active{background:#38266a;border-color:#8b5cf6;color:white}
+label{display:block;font-weight:bold;margin:14px 0 9px}textarea{width:100%;min-height:125px;resize:vertical;border:1px solid #39435e;background:#0e1425;color:white;border-radius:14px;padding:14px;font:inherit;line-height:1.8;outline:none}textarea:focus{border-color:var(--accent)}
+.upload{display:none;border:1px dashed #697392;border-radius:14px;padding:22px;text-align:center;color:#cbd5e1;background:#101629}.upload input{max-width:100%;margin-top:12px}.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:8px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.options select{width:100%;background:#0e1425;border:1px solid #39435e;color:white;border-radius:12px;padding:12px;font:inherit}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;margin-top:20px;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;font:bold 16px Tahoma,Arial;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}
+.status{display:none;margin-top:16px;padding:14px;border:1px solid #6552a1;background:#211b3a;border-radius:13px;line-height:1.8;color:#e9ddff}
+.daily{display:flex;justify-content:space-between;gap:10px;margin-top:18px;color:var(--muted);font-size:12px}.foot{text-align:center;color:#74809b;font-size:11px;line-height:1.8;margin-top:22px}
+@media(max-width:480px){h1{font-size:23px}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+ <header class="top"><div class="brand">harki <span>ai</span></div><div class="pill">وەشانی تاقیکردنەوە</div></header>
+ <h1>بە خەیاڵەکەت ڤیدیۆ دروست بکە</h1>
+ <p class="sub">بە کوردی بنووسە چی دەتەوێت ببینیت، یان وێنەیەک هەڵبژێرە بۆ دەستپێکردن.</p>
+ <section class="panel">
+  <div class="tabs">
+   <button class="tab active" id="textTab" type="button">✍️ لە نووسین</button>
+   <button class="tab" id="imageTab" type="button">🖼️ لە وێنە</button>
+  </div>
+  <div id="textArea">
+   <label for="prompt">وەسفی ڤیدیۆکەت بنووسە</label>
+   <textarea id="prompt" placeholder="بۆ نموونە: کوڕێکی کورد لە ناو شاخەکاندا لەگەڵ هەسپێکی قاوەیی قسە دەکات..."></textarea>
+  </div>
+  <div class="upload" id="uploadArea">
+   <label for="photo">وێنەکەت هەڵبژێرە</label>
+   <p>وێنەیەک لە مۆبایلەکەت هەڵبژێرە</p>
+   <input id="photo" type="file" accept="image/*">
+   <div class="hint" id="fileName">هیچ وێنەیەک هەڵنەبژێردراوە</div>
+  </div>
+  <div class="options">
+   <div><label for="duration">ماوەی ڤیدیۆ</label><select id="duration"><option>٥ چرکە</option><option>١٠ چرکە</option></select></div>
+   <div><label for="ratio">قەبارە</label><select id="ratio"><option>شاشەی مۆبایل ٩:١٦</option><option>شاشەی پان ١٦:٩</option><option>چوارگۆشە ١:١</option></select></div>
+  </div>
+  <button class="primary" id="generate">دروستکردنی ڤیدیۆ ✨</button>
+  <div class="status" id="status" role="status">ئەمە تەنها نموونەی ڕووکارە. بەشی AI بۆ دروستکردنی ڤیدیۆ هێشتا پێویستی بە پەیوەستکردنی خزمەتگوزارییەکی تایبەت هەیە.</div>
+  <div class="daily"><span>بەکارهێنانی ڕۆژانە</span><span>خۆڕایی — سنووردار</span></div>
+ </section>
+ <p class="foot">harki ai · دروستکردنی ڤیدیۆ بە زمانی کوردی<br>ئەم وەشانە تاقیکردنەوەی دیزاینە، نەک وەشانی تەواوی بەرهەمهێنانی ڤیدیۆ.</p>
+</main>
+<script>
+const textTab=document.getElementById('textTab'), imageTab=document.getElementById('imageTab');
+const textArea=document.getElementById('textArea'), uploadArea=document.getElementById('uploadArea');
+let mode='text';
+function setMode(next){mode=next;textTab.classList.toggle('active',next==='text');imageTab.classList.toggle('active',next==='image');textArea.style.display=next==='text'?'block':'none';uploadArea.style.display=next==='image'?'block':'none';}
+textTab.onclick=()=>setMode('text');imageTab.onclick=()=>setMode('image');
+document.getElementById('photo').onchange=e=>{document.getElementById('fileName').textContent=e.target.files[0]?.name||'هیچ وێنەیەک هەڵنەبژێردراوە'};
+document.getElementById('generate').onclick=()=>{const prompt=document.getElementById('prompt').value.trim(),photo=document.getElementById('photo').files[0];if(mode==='text'&&!prompt){alert('تکایە وەسفی ڤیدیۆکەت بنووسە.');return}if(mode==='image'&&!photo){alert('تکایە وێنەیەک هەڵبژێرە.');return}document.getElementById('status').style.display='block';};
+</script>
+</body></html>
