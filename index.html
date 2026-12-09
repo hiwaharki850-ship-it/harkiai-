@@ -1,63 +1,1036 @@
 <!doctype html>
 <html lang="ckb" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10131f">
-<title>harki ai</title>
-<style>
-:root{color-scheme:dark;--bg:#0c1020;--panel:#171d31;--muted:#9ca8c2;--line:#29324b;--accent:#8b5cf6;--cyan:#22d3ee}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#29204e 0,transparent 38%),var(--bg);color:#f5f7ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-main{max-width:760px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font:bold 27px Arial,sans-serif;letter-spacing:-1px;direction:ltr}.brand span{color:#a78bfa}.pill{border:1px solid #3d4560;border-radius:30px;padding:8px 12px;color:#cbd5e1;font-size:12px}
-h1{font-size:27px;margin:12px 0 8px}.sub{color:var(--muted);line-height:1.8;margin:0 0 24px}
-.panel{background:linear-gradient(145deg,#1a2036,#13182a);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 16px 45px #0003}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#111729;color:#cbd5e1;padding:13px;border-radius:13px;font:inherit;cursor:pointer}.tab.active{background:#38266a;border-color:#8b5cf6;color:white}
-label{display:block;font-weight:bold;margin:14px 0 9px}textarea{width:100%;min-height:125px;resize:vertical;border:1px solid #39435e;background:#0e1425;color:white;border-radius:14px;padding:14px;font:inherit;line-height:1.8;outline:none}textarea:focus{border-color:var(--accent)}
-.upload{display:none;border:1px dashed #697392;border-radius:14px;padding:22px;text-align:center;color:#cbd5e1;background:#101629}.upload input{max-width:100%;margin-top:12px}.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:8px}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.options select{width:100%;background:#0e1425;border:1px solid #39435e;color:white;border-radius:12px;padding:12px;font:inherit}
-.primary{width:100%;border:0;border-radius:14px;padding:15px;margin-top:20px;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;font:bold 16px Tahoma,Arial;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}
-.status{display:none;margin-top:16px;padding:14px;border:1px solid #6552a1;background:#211b3a;border-radius:13px;line-height:1.8;color:#e9ddff}
-.daily{display:flex;justify-content:space-between;gap:10px;margin-top:18px;color:var(--muted);font-size:12px}.foot{text-align:center;color:#74809b;font-size:11px;line-height:1.8;margin-top:22px}
-@media(max-width:480px){h1{font-size:23px}.options{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Charchel">
+  <meta name="application-name" content="Charchel">
+  <title>Charchel · HERKI AI</title>
+  <link rel="icon" type="image/jpeg" href="Meta_AI_AQNl36L2dm5IiFz-9FDd9KiDZt8fq9uFNVGYK_xFLSv7UyWMrSS5LPwADjvPH1JL_oOexTA4p2VgnSu27lPGoiS1_20261204_180544.jpg">
+  <link rel="apple-touch-icon" href="Meta_AI_AQNl36L2dm5IiFz-9FDd9KiDZt8fq9uFNVGYK_xFLSv7UyWMrSS5LPwADjvPH1JL_oOexTA4p2VgnSu27lPGoiS1_20261204_180544.jpg">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg2: #0d1424;
+      --card: rgba(20, 29, 49, 0.78);
+      --card-solid: #121b2e;
+      --line: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary2: #06b6d4;
+      --violet: #8b5cf6;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body {
+      background:
+        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 10% 15%, rgba(139, 92, 246, 0.16), transparent 38%),
+        var(--bg);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .clock-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #cbd5e1;
+      backdrop-filter: blur(12px);
+      direction: ltr;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 175px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,20,0.12) 0%, rgba(7,11,20,0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      margin-bottom: 6px;
+      backdrop-filter: blur(8px);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 19px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .hero p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Cards & Grids */
+    .page { display: none; animation: fadeIn .22s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: linear-gradient(145deg, rgba(22, 33, 56, 0.9), rgba(14, 21, 37, 0.9));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 18px; font-weight: bold; margin-top: 6px; direction: ltr; text-align: right; }
+    .stat-val.green { color: #34d399; }
+    .stat-val.red { color: #f87171; }
+    .stat-val.cyan { color: #22d3ee; }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quick-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 12px;
+      color: var(--text);
+      text-align: right;
+      cursor: pointer;
+      font: inherit;
+      transition: transform .15s, border-color .15s;
+    }
+    .quick-btn:active { transform: scale(0.97); }
+    .quick-btn .ico { font-size: 22px; display: block; margin-bottom: 6px; }
+    .quick-btn strong { display: block; font-size: 13px; }
+    .quick-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Inputs & Buttons */
+    input, select, textarea {
+      width: 100%;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 13px;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 13px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      transition: opacity .15s, transform .12s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-violet { background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+    .btn-dark { background: rgba(255,255,255,0.08); border: 1px solid var(--line); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+
+    /* Segmented Pills */
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(7, 11, 20, 0.65);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+    }
+    .pills button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pills button.active {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      font-weight: bold;
+    }
+
+    /* Lists */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+    .list-item:last-child { margin-bottom: 0; }
+    .item-main { flex: 1; min-width: 0; }
+    .item-title { font-size: 14px; font-weight: bold; word-break: break-word; }
+    .item-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .del-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 0;
+      color: #fca5a5;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Tasks */
+    .task-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .task-done .task-check { background: var(--primary); }
+    .task-done .item-title { text-decoration: line-through; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .tag-high { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .tag-med { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .tag-low { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary2));
+      transition: width .3s ease;
+    }
+
+    /* Calculator */
+    .calc-screen {
+      background: #060911;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+      direction: ltr;
+    }
+    .calc-expr { font-size: 13px; color: var(--muted); min-height: 18px; overflow-x: auto; white-space: nowrap; }
+    .calc-out { font-size: 28px; font-weight: bold; margin-top: 4px; overflow-x: auto; white-space: nowrap; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+    .cbtn {
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .cbtn:active { transform: scale(0.95); }
+    .cbtn.op { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .cbtn.eq { background: linear-gradient(135deg, var(--primary), var(--primary2)); color: #fff; border: 0; }
+    .cbtn.ac { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+    /* QR */
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 12px auto;
+      width: fit-content;
+      min-width: 210px;
+      min-height: 210px;
+    }
+    .qr-box img, .qr-box canvas { display: block; max-width: 200px; height: auto; }
+
+    /* Bottom Navigation */
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(11, 17, 31, 0.9);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 7px 4px;
+      border-radius: 14px;
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-btn span.ni { font-size: 19px; }
+    .nav-btn.active {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      font-weight: bold;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      z-index: 99;
+      transition: transform .25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px 0; }
+  </style>
 </head>
 <body>
-<main>
- <header class="top"><div class="brand">harki <span>ai</span></div><div class="pill">وەشانی تاقیکردنەوە</div></header>
- <h1>بە خەیاڵەکەت ڤیدیۆ دروست بکە</h1>
- <p class="sub">بە کوردی بنووسە چی دەتەوێت ببینیت، یان وێنەیەک هەڵبژێرە بۆ دەستپێکردن.</p>
- <section class="panel">
-  <div class="tabs">
-   <button class="tab active" id="textTab" type="button">✍️ لە نووسین</button>
-   <button class="tab" id="imageTab" type="button">🖼️ لە وێنە</button>
+  <div class="toast" id="toast">خەزن کرا ✓</div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img class="avatar" src="Meta_AI_AQNl36L2dm5IiFz-9FDd9KiDZt8fq9uFNVGYK_xFLSv7UyWMrSS5LPwADjvPH1JL_oOexTA4p2VgnSu27lPGoiS1_20261204_180544.jpg" alt="Charchel">
+        <div>
+          <div class="brand-title">Charchel</div>
+          <div class="brand-sub" id="greeting">بەخێربێیت · HERKI AI</div>
+        </div>
+      </div>
+      <div class="clock-pill" id="liveClock">00:00</div>
+    </header>
+
+    <!-- HOME TAB -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <img src="Meta_AI_AQNl36L2dm5IiFz-9FDd9KiDZt8fq9uFNVGYK_xFLSv7UyWMrSS5LPwADjvPH1JL_oOexTA4p2VgnSu27lPGoiS1_20261204_180544.jpg" alt="HERKI AI">
+        <div class="hero-overlay">
+          <div class="hero-badge">⚡ ئەپی هەمەلایەنە · v1.0</div>
+          <h1>بەخێربێیت بۆ Charchel</h1>
+          <p>حیسابات، کارەکان، QR Code، حاسیبە و گۆڕینی دراو لە یەک شوێندا</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">باڵانسی ئێستات (د.ع)</div>
+          <div class="stat-val green" id="homeBalance">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">کارە تەواونەکراوەکان</div>
+          <div class="stat-val cyan" id="homeTasks">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">دەستگەیشتنی خێرا</div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="switchTab('finance')">
+            <span class="ico">💰</span>
+            <strong>دەفتەری حیسابات</strong>
+            <span>تۆمارکردنی داهات و خەرجی</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('tasks')">
+            <span class="ico">✅</span>
+            <strong>لیستی کارەکان</strong>
+            <span>تێبینی و کاری ڕۆژانە</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('tools'); openTool('qr')">
+            <span class="ico">📱</span>
+            <strong>دروستکەری QR</strong>
+            <span>لینک، ژمارە و داگرتنی وێنە</span>
+          </button>
+          <button class="quick-btn" onclick="switchTab('tools'); openTool('currency')">
+            <span class="ico">💱</span>
+            <strong>گۆڕینی دراو و حاسیبە</strong>
+            <span>دۆلار بۆ دینار و حیسابکردن</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📝 تێبینی خێرا</span>
+          <span style="font-size:11px;color:var(--muted)">خۆکار خەزن دەبێت</span>
+        </div>
+        <textarea id="quickNote" rows="3" placeholder="لێرە هەر تێبینییەکی خێرات هەیە بینووسە..."></textarea>
+      </div>
+    </section>
+
+    <!-- FINANCE TAB -->
+    <section class="page" id="page-finance">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">کۆی داهات (د.ع)</div>
+          <div class="stat-val green" id="sumIn">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">کۆی خەرجی (د.ع)</div>
+          <div class="stat-val red" id="sumOut">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>➕ تۆمارکردنی پارە</span>
+          <span style="font-size:12px;color:#6ee7b7" id="netBalance">سافی: 0 د.ع</span>
+        </div>
+        <input id="finTitle" type="text" placeholder="بابەت (بۆ نموونە: مووچە، کڕینی شت، قەرز...)">
+        <div class="row2">
+          <input id="finAmount" type="number" inputmode="numeric" placeholder="بڕی پارە (بۆ نموونە: 25000)">
+          <select id="finType">
+            <option value="in">💚 داهات (+)</option>
+            <option value="out">❤️ خەرجی (-)</option>
+          </select>
+        </div>
+        <button class="btn" onclick="addFinance()">تۆمارکردن</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>تۆمارەکان</span>
+          <button onclick="clearFinance()" style="background:none;border:0;color:#f87171;font:inherit;font-size:12px;cursor:pointer">سڕینەوەی هەمووی</button>
+        </div>
+        <div class="pills" id="finFilter">
+          <button class="active" onclick="setFinFilter('all', this)">هەمووی</button>
+          <button onclick="setFinFilter('in', this)">داهات</button>
+          <button class="setOut" onclick="setFinFilter('out', this)">خەرجی</button>
+        </div>
+        <div id="finList"></div>
+      </div>
+    </section>
+
+    <!-- TASKS TAB -->
+    <section class="page" id="page-tasks">
+      <div class="card">
+        <div class="card-title">
+          <span>📌 پلانی کارەکان</span>
+          <span style="font-size:12px;color:#6ee7b7" id="taskPercent">0% تەواوکراو</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="taskBar"></div></div>
+        <input id="taskTitle" type="text" placeholder="کارێکی نوێ بنووسە...">
+        <div class="row2">
+          <select id="taskPrio">
+            <option value="high">🔴 زۆر گرنگ</option>
+            <option value="med" selected>🟡 ئاسایی</option>
+            <option value="low">🟢 خێرا</option>
+          </select>
+          <button class="btn btn-violet" onclick="addTask()">زیادکردن</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>لیستی کارەکان</span>
+          <button onclick="clearDoneTasks()" style="background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer">پاککردنەوەی تەواوبووەکان</button>
+        </div>
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS TAB -->
+    <section class="page" id="page-tools">
+      <div class="pills" id="toolTabs">
+        <button class="active" data-tool="qr" onclick="openTool('qr')">📱 QR Code</button>
+        <button data-tool="calc" onclick="openTool('calc')">🧮 حاسیبە</button>
+        <button data-tool="currency" onclick="openTool('currency')">💱 دراو</button>
+      </div>
+
+      <!-- QR Tool -->
+      <div class="card tool-pane" id="tool-qr">
+        <div class="card-title">دروستکردنی QR Code</div>
+        <input id="qrInput" type="text" placeholder="لینک، ژمارە مۆبایل، یان هەر نووسینێک بنووسە..." value="https://hiwaharki850-ship-it.github.io/charchel/">
+        <div class="row2">
+          <select id="qrColor">
+            <option value="#000000">ڕەش (کلاسیک)</option>
+            <option value="#065f46">سەوزی تۆخ</option>
+            <option value="#4c1d95">مۆری تۆخ</option>
+            <option value="#1e3a8a">شینی تۆخ</option>
+          </select>
+          <button class="btn" onclick="makeQR()">دروستکردن ✨</button>
+        </div>
+        <div class="qr-box" id="qrOutput"></div>
+        <button class="btn btn-dark" onclick="downloadQR()">⬇️ داگرتنی QR بە وێنە</button>
+      </div>
+
+      <!-- Calculator Tool -->
+      <div class="card tool-pane" id="tool-calc" style="display:none">
+        <div class="card-title">
+          <span>حاسیبەی زیرەک</span>
+          <button onclick="copyCalc()" style="background:none;border:0;color:#6ee7b7;font:inherit;font-size:12px;cursor:pointer">کۆپیکردنی ئەنجام</button>
+        </div>
+        <div class="calc-screen">
+          <div class="calc-expr" id="calcExpr">0</div>
+          <div class="calc-out" id="calcOut">0</div>
+        </div>
+        <div class="calc-grid">
+          <button class="cbtn ac" onclick="calcKey('AC')">AC</button>
+          <button class="cbtn op" onclick="calcKey('DEL')">⌫</button>
+          <button class="cbtn op" onclick="calcKey('%')">%</button>
+          <button class="cbtn op" onclick="calcKey('/')">÷</button>
+
+          <button class="cbtn" onclick="calcKey('7')">7</button>
+          <button class="cbtn" onclick="calcKey('8')">8</button>
+          <button class="cbtn" onclick="calcKey('9')">9</button>
+          <button class="cbtn op" onclick="calcKey('*')">×</button>
+
+          <button class="cbtn" onclick="calcKey('4')">4</button>
+          <button class="cbtn" onclick="calcKey('5')">5</button>
+          <button class="cbtn" onclick="calcKey('6')">6</button>
+          <button class="cbtn op" onclick="calcKey('-')">−</button>
+
+          <button class="cbtn" onclick="calcKey('1')">1</button>
+          <button class="cbtn" onclick="calcKey('2')">2</button>
+          <button class="cbtn" onclick="calcKey('3')">3</button>
+          <button class="cbtn op" onclick="calcKey('+')">+</button>
+
+          <button class="cbtn" onclick="calcKey('00')">00</button>
+          <button class="cbtn" onclick="calcKey('0')">0</button>
+          <button class="cbtn" onclick="calcKey('.')">.</button>
+          <button class="cbtn eq" onclick="calcKey('=')">=</button>
+        </div>
+      </div>
+
+      <!-- Currency Tool -->
+      <div class="card tool-pane" id="tool-currency" style="display:none">
+        <div class="card-title">گۆڕینی دۆلار و دینار</div>
+        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px">نرخی ١٠٠ دۆلار بەرامبەر دینار (دەتوانیت بیگۆڕیت):</label>
+        <input id="rate100" type="number" inputmode="numeric" value="150000" oninput="saveRate(); convertCurrency('usd')">
+
+        <label style="font-size:12px;color:var(--muted);display:block;margin:8px 0 6px">بڕ بە دۆلار ($):</label>
+        <input id="curUsd" type="number" inputmode="decimal" placeholder="100" value="100" oninput="convertCurrency('usd')">
+
+        <label style="font-size:12px;color:var(--muted);display:block;margin:8px 0 6px">بڕ بە دیناری عێراقی (د.ع):</label>
+        <input id="curIqd" type="number" inputmode="numeric" placeholder="150000" oninput="convertCurrency('iqd')">
+
+        <div class="stat-box" style="margin-top:8px;text-align:center">
+          <div class="stat-label">ئەنجام بە دینار</div>
+          <div class="stat-val green" style="text-align:center" id="curSummary">150,000 د.ع</div>
+        </div>
+      </div>
+    </section>
   </div>
-  <div id="textArea">
-   <label for="prompt">وەسفی ڤیدیۆکەت بنووسە</label>
-   <textarea id="prompt" placeholder="بۆ نموونە: کوڕێکی کورد لە ناو شاخەکاندا لەگەڵ هەسپێکی قاوەیی قسە دەکات..."></textarea>
-  </div>
-  <div class="upload" id="uploadArea">
-   <label for="photo">وێنەکەت هەڵبژێرە</label>
-   <p>وێنەیەک لە مۆبایلەکەت هەڵبژێرە</p>
-   <input id="photo" type="file" accept="image/*">
-   <div class="hint" id="fileName">هیچ وێنەیەک هەڵنەبژێردراوە</div>
-  </div>
-  <div class="options">
-   <div><label for="duration">ماوەی ڤیدیۆ</label><select id="duration"><option>٥ چرکە</option><option>١٠ چرکە</option></select></div>
-   <div><label for="ratio">قەبارە</label><select id="ratio"><option>شاشەی مۆبایل ٩:١٦</option><option>شاشەی پان ١٦:٩</option><option>چوارگۆشە ١:١</option></select></div>
-  </div>
-  <button class="primary" id="generate">دروستکردنی ڤیدیۆ ✨</button>
-  <div class="status" id="status" role="status">ئەمە تەنها نموونەی ڕووکارە. بەشی AI بۆ دروستکردنی ڤیدیۆ هێشتا پێویستی بە پەیوەستکردنی خزمەتگوزارییەکی تایبەت هەیە.</div>
-  <div class="daily"><span>بەکارهێنانی ڕۆژانە</span><span>خۆڕایی — سنووردار</span></div>
- </section>
- <p class="foot">harki ai · دروستکردنی ڤیدیۆ بە زمانی کوردی<br>ئەم وەشانە تاقیکردنەوەی دیزاینە، نەک وەشانی تەواوی بەرهەمهێنانی ڤیدیۆ.</p>
-</main>
+
+  <!-- Bottom Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span class="ni">🏠</span><span>سەرەکی</span>
+      </button>
+      <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')">
+        <span class="ni">💰</span><span>حیسابات</span>
+      </button>
+      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">
+        <span class="ni">✅</span><span>کارەکان</span>
+      </button>
+      <button class="nav-btn" data-tab="tools" onclick="switchTab('tools')">
+        <span class="ni">🧰</span><span>ئامرازەکان</span>
+      </button>
+    </div>
+  </nav>
+
 <script>
-const textTab=document.getElementById('textTab'), imageTab=document.getElementById('imageTab');
-const textArea=document.getElementById('textArea'), uploadArea=document.getElementById('uploadArea');
-let mode='text';
-function setMode(next){mode=next;textTab.classList.toggle('active',next==='text');imageTab.classList.toggle('active',next==='image');textArea.style.display=next==='text'?'block':'none';uploadArea.style.display=next==='image'?'block':'none';}
-textTab.onclick=()=>setMode('text');imageTab.onclick=()=>setMode('image');
-document.getElementById('photo').onchange=e=>{document.getElementById('fileName').textContent=e.target.files[0]?.name||'هیچ وێنەیەک هەڵنەبژێردراوە'};
-document.getElementById('generate').onclick=()=>{const prompt=document.getElementById('prompt').value.trim(),photo=document.getElementById('photo').files[0];if(mode==='text'&&!prompt){alert('تکایە وەسفی ڤیدیۆکەت بنووسە.');return}if(mode==='image'&&!photo){alert('تکایە وێنەیەک هەڵبژێرە.');return}document.getElementById('status').style.display='block';};
+const store = {
+  get(k, fallback) {
+    try { const v = localStorage.getItem('charchel_' + k); return v ? JSON.parse(v) : fallback; }
+    catch { return fallback; }
+  },
+  set(k, val) {
+    try { localStorage.setItem('charchel_' + k, JSON.stringify(val)); } catch {}
+  }
+};
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function fmt(n) {
+  return Number(n || 0).toLocaleString('en-US');
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+/* Clock & Greeting */
+function updateClock() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  document.getElementById('liveClock').textContent = hh + ':' + mm;
+  const h = d.getHours();
+  let g = 'شەوت باش';
+  if (h >= 5 && h < 12) g = 'بەیانیت باش';
+  else if (h >= 12 && h < 17) g = 'نیوەڕۆت باش';
+  else if (h >= 17 && h < 21) g = 'ئێوارەت باش';
+  document.getElementById('greeting').textContent = g + ' · HERKI AI';
+}
+updateClock();
+setInterval(updateClock, 15000);
+
+/* Tabs */
+function switchTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Quick Note */
+const noteEl = document.getElementById('quickNote');
+noteEl.value = store.get('note', '');
+noteEl.addEventListener('input', () => store.set('note', noteEl.value));
+
+/* Finance */
+let finances = store.get('finances', []);
+let finFilter = 'all';
+
+function setFinFilter(f, btn) {
+  finFilter = f;
+  document.querySelectorAll('#finFilter button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFinance();
+}
+
+function addFinance() {
+  const title = document.getElementById('finTitle').value.trim();
+  const amount = parseFloat(document.getElementById('finAmount').value);
+  const type = document.getElementById('finType').value;
+  if (!title || isNaN(amount) || amount <= 0) {
+    toast('تکایە بابەت و بڕی پارە بنووسە');
+    return;
+  }
+  finances.unshift({
+    id: Date.now(),
+    title,
+    amount,
+    type,
+    date: new Date().toLocaleDateString('en-GB')
+  });
+  store.set('finances', finances);
+  document.getElementById('finTitle').value = '';
+  document.getElementById('finAmount').value = '';
+  renderFinance();
+  toast('تۆمار کرا ✓');
+}
+
+function delFinance(id) {
+  finances = finances.filter(x => x.id !== id);
+  store.set('finances', finances);
+  renderFinance();
+}
+
+function clearFinance() {
+  if (!finances.length) return;
+  if (confirm('دڵنیایت لە سڕینەوەی هەموو تۆمارەکان؟')) {
+    finances = [];
+    store.set('finances', finances);
+    renderFinance();
+    toast('پاک کرایەوە');
+  }
+}
+
+function renderFinance() {
+  let sumIn = 0, sumOut = 0;
+  finances.forEach(x => { if (x.type === 'in') sumIn += x.amount; else sumOut += x.amount; });
+  const net = sumIn - sumOut;
+  document.getElementById('sumIn').textContent = fmt(sumIn);
+  document.getElementById('sumOut').textContent = fmt(sumOut);
+  document.getElementById('netBalance').textContent = 'سافی: ' + fmt(net) + ' د.ع';
+  document.getElementById('homeBalance').textContent = fmt(net);
+  document.getElementById('homeBalance').className = 'stat-val ' + (net >= 0 ? 'green' : 'red');
+
+  const items = finances.filter(x => finFilter === 'all' || x.type === finFilter);
+  const list = document.getElementById('finList');
+  if (!items.length) {
+    list.innerHTML = '<div class="empty">هێشتا هیچ تۆمارێک نییە</div>';
+    return;
+  }
+  list.innerHTML = items.map(x => `
+    <div class="list-item">
+      <div class="item-main">
+        <div class="item-title">${esc(x.title)}</div>
+        <div class="item-sub">${x.date} · <span style="color:${x.type==='in'?'#34d399':'#f87171'};font-weight:bold">${x.type==='in'?'+':'-'}${fmt(x.amount)} د.ع</span></div>
+      </div>
+      <button class="del-btn" onclick="delFinance(${x.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+/* Tasks */
+let tasks = store.get('tasks', []);
+
+function addTask() {
+  const title = document.getElementById('taskTitle').value.trim();
+  const prio = document.getElementById('taskPrio').value;
+  if (!title) { toast('تکایە ناوی کارەکە بنووسە'); return; }
+  tasks.unshift({ id: Date.now(), title, prio, done: false });
+  store.set('tasks', tasks);
+  document.getElementById('taskTitle').value = '';
+  renderTasks();
+  toast('کار زیاد کرا ✓');
+}
+
+function toggleTask(id) {
+  tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+  store.set('tasks', tasks);
+  renderTasks();
+}
+
+function delTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  store.set('tasks', tasks);
+  renderTasks();
+}
+
+function clearDoneTasks() {
+  tasks = tasks.filter(t => !t.done);
+  store.set('tasks', tasks);
+  renderTasks();
+  toast('تەواوبووەکان سڕانەوە');
+}
+
+function renderTasks() {
+  const total = tasks.length;
+  const done = tasks.filter(t => t.done).length;
+  const pending = total - done;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('taskPercent').textContent = pct + '% تەواوکراو';
+  document.getElementById('taskBar').style.width = pct + '%';
+  document.getElementById('homeTasks').textContent = pending;
+
+  const list = document.getElementById('taskList');
+  if (!total) {
+    list.innerHTML = '<div class="empty">هیچ کارێک تۆمار نەکراوە</div>';
+    return;
+  }
+  const labels = { high: ['زۆر گرنگ','tag-high'], med: ['ئاسایی','tag-med'], low: ['خێرا','tag-low'] };
+  list.innerHTML = tasks.map(t => {
+    const [lbl, cls] = labels[t.prio] || labels.med;
+    return `
+      <div class="list-item ${t.done ? 'task-done' : ''}">
+        <button class="task-check" onclick="toggleTask(${t.id})">${t.done ? '✓' : ''}</button>
+        <div class="item-main">
+          <div class="item-title">${esc(t.title)} <span class="tag ${cls}">${lbl}</span></div>
+        </div>
+        <button class="del-btn" onclick="delTask(${t.id})">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+/* Tools switcher */
+function openTool(tool) {
+  document.querySelectorAll('.tool-pane').forEach(p => p.style.display = 'none');
+  document.getElementById('tool-' + tool).style.display = 'block';
+  document.querySelectorAll('#toolTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tool === tool);
+  });
+}
+
+/* QR Code Generator */
+function makeQR() {
+  const txt = document.getElementById('qrInput').value.trim();
+  const color = document.getElementById('qrColor').value;
+  const box = document.getElementById('qrOutput');
+  if (!txt) { toast('تکایە نووسینێک یان لینکێک بنووسە'); return; }
+  box.innerHTML = '';
+  if (window.QRCode) {
+    new QRCode(box, {
+      text: txt,
+      width: 196,
+      height: 196,
+      colorDark: color,
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } else {
+    const img = document.createElement('img');
+    img.crossOrigin = 'anonymous';
+    img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(txt);
+    box.appendChild(img);
+  }
+}
+
+function downloadQR() {
+  const box = document.getElementById('qrOutput');
+  const canvas = box.querySelector('canvas');
+  const img = box.querySelector('img');
+  const a = document.createElement('a');
+  a.download = 'charchel-qr.png';
+  if (canvas) {
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    toast('وێنەکە داگیرا ✓');
+  } else if (img && img.src) {
+    a.href = img.src;
+    a.target = '_blank';
+    a.click();
+  }
+}
+
+/* Safe Calculator */
+let expr = '';
+function safeCalc(s) {
+  const tokens = s.replace(/×/g, '*').replace(/÷/g, '/').match(/(\d+(\.\d+)?|[+\-*/%()])/g);
+  if (!tokens) return 0;
+  let i = 0;
+  function parseExpr() {
+    let val = parseTerm();
+    while (tokens[i] === '+' || tokens[i] === '-') {
+      const op = tokens[i++];
+      const right = parseTerm();
+      val = op === '+' ? val + right : val - right;
+    }
+    return val;
+  }
+  function parseTerm() {
+    let val = parseFactor();
+    while (tokens[i] === '*' || tokens[i] === '/' || tokens[i] === '%') {
+      const op = tokens[i++];
+      const right = parseFactor();
+      if (op === '*') val *= right;
+      else if (op === '/') val = right === 0 ? NaN : val / right;
+      else val = val * (right / 100);
+    }
+    return val;
+  }
+  function parseFactor() {
+    if (tokens[i] === '-') { i++; return -parseFactor(); }
+    if (tokens[i] === '(') { i++; const v = parseExpr(); i++; return v; }
+    return parseFloat(tokens[i++] || 0);
+  }
+  return parseExpr();
+}
+
+function calcKey(k) {
+  const exprEl = document.getElementById('calcExpr');
+  const outEl = document.getElementById('calcOut');
+  if (k === 'AC') { expr = ''; exprEl.textContent = '0'; outEl.textContent = '0'; return; }
+  if (k === 'DEL') { expr = expr.slice(0, -1); }
+  else if (k === '=') {
+    if (!expr) return;
+    const res = safeCalc(expr);
+    if (!isFinite(res)) { outEl.textContent = 'هەڵە'; return; }
+    const clean = Math.round(res * 1e8) / 1e8;
+    outEl.textContent = fmt(clean);
+    expr = String(clean);
+    exprEl.textContent = expr;
+    return;
+  } else {
+    expr += k;
+  }
+  exprEl.textContent = expr || '0';
+  const live = safeCalc(expr);
+  if (expr && isFinite(live)) outEl.textContent = fmt(Math.round(live * 1e6) / 1e6);
+}
+
+function copyCalc() {
+  const txt = document.getElementById('calcOut').textContent.replace(/,/g, '');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  toast('کۆپی کرا: ' + txt);
+}
+
+/* Currency Converter */
+const savedRate = store.get('rate100', 150000);
+document.getElementById('rate100').value = savedRate;
+
+function saveRate() {
+  const r = parseFloat(document.getElementById('rate100').value) || 150000;
+  store.set('rate100', r);
+}
+
+function convertCurrency(from) {
+  const r100 = parseFloat(document.getElementById('rate100').value) || 150000;
+  const usdEl = document.getElementById('curUsd');
+  const iqdEl = document.getElementById('curIqd');
+  if (from === 'usd') {
+    const usd = parseFloat(usdEl.value) || 0;
+    const iqd = Math.round((usd / 100) * r100);
+    iqdEl.value = iqd || '';
+    document.getElementById('curSummary').textContent = fmt(iqd) + ' د.ع';
+  } else {
+    const iqd = parseFloat(iqdEl.value) || 0;
+    const usd = Math.round(((iqd / r100) * 100) * 100) / 100;
+    usdEl.value = usd || '';
+    document.getElementById('curSummary').textContent = '$' + fmt(usd);
+  }
+}
+
+/* Init */
+renderFinance();
+renderTasks();
+convertCurrency('usd');
+window.addEventListener('load', makeQR);
 </script>
-</body></html>
+</body>
+</html>
